@@ -769,6 +769,23 @@ transition:none!important
 }
 .reveal{opacity:1;transform:none}
 }
+
+
+/* Ziyaretçi kopyalama/sürükleme caydırıcılığı: güvenlik sınırı değildir. */
+body, body * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+img, video {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
 </style>
 </head>
 
@@ -809,12 +826,12 @@ SYSTEM STATUS:
 </div>
 
 <div class="hero-title-row">
-<img class="profile-photo" src="./estrada.png.jpeg" alt="Mami Estrada PP">
+<img class="profile-photo" src="./estrada.png.jpeg" alt="Mami Estrada profil fotoğrafı">
 <h1>MAMI <span>ESTRADA</span></h1>
 </div>
 
 <div class="actions">
-<a class="btn btn-primary" href="https://t.me/sucasurukledi" target="_blank" rel="noopener noreferrer">TELEGRAM'A ULAŞ ↗</a>
+<a class="btn btn-primary" href="https://t.me/sucasurukedi" target="_blank" rel="noopener noreferrer">TELEGRAM'A ULAŞ ↗</a>
 <a class="btn btn-ghost" href="#projects">:D</a>
 </div>
 
@@ -885,7 +902,7 @@ SYSTEM STATUS:
 </div>
 
 <div class="info-list reveal">
-<div class="info-row"><span>USERNAME</span><span>@sucasurukledi</span></div>
+<div class="info-row"><span>USERNAME</span><span>@sucasurukedi</span></div>
 <div class="info-row"><span>ROLE</span><span>SOFTWARE DEVELOPER</span></div>
 <div class="info-row"><span>FOCUS</span><span>CODE & DIGITAL TOOLS</span></div>
 <div class="info-row"><span>IDENTITY</span><span>MAMI ESTRADA</span></div>
@@ -984,8 +1001,8 @@ SYSTEM STATUS:
 
 <div class="social-grid">
 
-<a class="social reveal" href="https://t.me/sucasurukledi" target="_blank" rel="noopener noreferrer">
-<div><small>TELEGRAM</small><strong>@sucasurukledi</strong></div>
+<a class="social reveal" href="https://t.me/sucasurukedi" target="_blank" rel="noopener noreferrer">
+<div><small>TELEGRAM</small><strong>@sucasurukedi</strong></div>
 <b>↗</b>
 </a>
 
@@ -1015,7 +1032,7 @@ SYSTEM STATUS:
 <p>Mesajını bırak. Telegram üzerinden bana ulaş.</p>
 <div class="contact-detail">
 CHANNEL: TELEGRAM<br>
-HANDLE: @sucasurukledi<br>
+HANDLE: @sucasurukedi<br>
 RESPONSE: DEPENDS ON AVAILABILITY
 </div>
 </div>
@@ -1059,7 +1076,7 @@ RESPONSE: DEPENDS ON AVAILABILITY
 <button class="back-top" id="backTop" aria-label="Yukarı çık">↑</button>
 
 <script>
-const TELEGRAM_USERNAME = "sucasurukledi";
+const TELEGRAM_USERNAME = "sucasurukedi";
 
 // Mobil menü
 const menuBtn = document.getElementById("menuBtn");
@@ -1190,6 +1207,36 @@ audio.addEventListener("ended", () => {
 audio.play().catch(() => {
     musicStatus.textContent = "Otomatik oynatma engellendi. Başlatmak için kırmızı tuşa bas.";
 });
+
+
+// Basit ziyaretçi caydırıcılığı. Kaynak kodunu veya medya dosyalarını gizlemez.
+document.addEventListener("contextmenu", (event) => {
+  event.preventDefault();
+});
+
+document.addEventListener("dragstart", (event) => {
+  if (event.target && ["IMG", "VIDEO", "AUDIO"].includes(event.target.tagName)) {
+    event.preventDefault();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  const key = (event.key || "").toLowerCase();
+  const blockedShortcut =
+    key === "f12" ||
+    (event.ctrlKey && ["u", "s", "p"].includes(key)) ||
+    (event.ctrlKey && event.shiftKey && ["i", "j", "c"].includes(key)) ||
+    (event.metaKey && event.altKey && ["i", "j", "u"].includes(key));
+
+  if (blockedShortcut) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+});
+
+document.addEventListener("copy", (event) => event.preventDefault());
+document.addEventListener("cut", (event) => event.preventDefault());
+
 
 </script>
 
